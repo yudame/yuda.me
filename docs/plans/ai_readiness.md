@@ -66,8 +66,8 @@ takes one revert and a push.
 3. **Tags and headings, with no visual change:**
    - `<link rel="canonical">` on all four pages: `https://yuda.me/`,
      `/track-record/`, `/security/` and `/pacific-telecom/`. A canonical tag
-     on the Pacific page surfaces nothing new. Its URL is already in its own
-     head.
+     on the Pacific page surfaces nothing new: it is read only by someone
+     already on that page.
    - Homepage headings: the three capability-card titles and the two team
      names go from `<h3>` to `<h2>`, so the order runs H1, H2. In
      `src/styles.css`, `.card h2` and `.team-member h2` get exactly the
@@ -102,7 +102,7 @@ takes one revert and a push.
      - sitemap.xml (`application/xml`)
 6. **Build copy step:**
    - `copy:html` in `package.json` also includes `*.txt`, `*.xml` and
-     `.well-known/***`. The `.md` notes under `src/track-record/` stay
+     `.well-known/***`. Other file types (e.g. any future `.md` note) stay
      excluded.
    - `npm run build` also writes `dist/.nojekyll`. Pages builds from the
      Actions workflow (`build_type: workflow`, checked with
@@ -126,8 +126,9 @@ takes one revert and a push.
 ## Tests
 
 Add `tests/site.test.mjs`, which uses `node:test` and needs no dependencies,
-and an `npm test` script. Each test builds into a temporary directory under
-`$TMPDIR` that is deleted afterwards, or reads `src/`. Each test asserts
+and an `npm test` script. The build scripts take an `OUT` directory (default `dist`); the tests
+build with `OUT` set to a temporary directory that is deleted
+afterwards, and never touch `dist/`. Each test asserts
 documented behaviour:
 
 - The build output contains `llms.txt`, `robots.txt`, `sitemap.xml`,
@@ -141,7 +142,9 @@ documented behaviour:
 - **No new words:** every prose line in llms.txt, every `description` and
   `jobTitle` in the JSON-LD, and the `contactType` each appear verbatim,
   after whitespace normalisation, in the visible text or meta description
-  of some page under `src/`. Headings and link labels are exempt.
+  of some page under `src/`. Only `#` headings are exempt. In list items of the form
+  `- [label](url) (role · period): sentence`, the label, the role and
+  period, and the sentence are each checked verbatim on their own.
 - JSON-LD:
   - parses, and has Organization and two Person nodes
   - the Organization has `contactPoint` with the LinkedIn url and an

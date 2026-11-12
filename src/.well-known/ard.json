@@ -1,0 +1,23 @@
+{
+    "entries": [
+        {
+            "identifier": "urn:air:yuda.me:site:llms-txt",
+            "displayName": "Yudame",
+            "type": "text/markdown",
+            "url": "https://yuda.me/llms.txt",
+            "description": "Yudame is a product engineering studio, US-incorporated and headquartered in Thailand. We join client companies as their engineering leadership and build products they own from day one."
+        },
+        {
+            "identifier": "urn:air:yuda.me:site:organization",
+            "displayName": "Yudame",
+            "type": "application/ld+json",
+            "url": "https://yuda.me/"
+        },
+        {
+            "identifier": "urn:air:yuda.me:site:sitemap",
+            "displayName": "Yudame",
+            "type": "application/xml",
+            "url": "https://yuda.me/sitemap.xml"
+        }
+    ]
+}

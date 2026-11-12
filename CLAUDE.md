@@ -14,6 +14,7 @@ npm install          # Install dependencies
 npm run build        # Build production files (CSS + copy HTML/assets)
 npm run dev          # Start dev server with hot reload
 npm run clean        # Clean dist directory
+npm test             # Build into a temp dir and test the output (node:test)
 ```
 
 ### Local Development
@@ -45,7 +46,12 @@ yuda.me/
 │   ├── track-record/      # /track-record/ page (named client engagements)
 │   ├── pacific-telecom/   # /pacific-telecom/ practice page
 │   ├── security/          # /security/ compliance page
-│   └── styles.css         # Tailwind input + shared design system CSS
+│   ├── styles.css         # Tailwind input + shared design system CSS
+│   ├── llms.txt           # Summary for AI tools
+│   ├── robots.txt         # Welcomes AI crawlers, names the sitemap
+│   ├── sitemap.xml        # Linked pages only
+│   └── .well-known/ard.json  # Agent directory: llms.txt, homepage JSON-LD, sitemap
+├── tests/                  # node:test checks of the built site
 ├── docs/designs/           # Design charter and .pen files
 │   └── charter.md         # THE design contract — read before visual changes
 ├── dist/                   # Built files (auto-generated, gitignored)
@@ -62,6 +68,8 @@ yuda.me/
 - **Static images** - Served directly from `assets/` directory (not base64 encoded)
 
 ## Important Context
+
+The machine-readable surfaces (`src/llms.txt`, the homepage JSON-LD, `sitemap.xml`, `.well-known/ard.json`) carry only words already published on the site; `npm test` checks this. `/pacific-telecom/` stays out of llms.txt and the sitemap.
 
 This is the corporate marketing site only. The primary CTA on every page is the contact band; **contact is via LinkedIn only** (`linkedin.com/in/tomcounsell`) — never add email addresses anywhere on the site.
 

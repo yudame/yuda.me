@@ -5,12 +5,13 @@
   "scripts": {
     "dev": "concurrently \"npm run watch:css\" \"npm run serve\"",
     "watch:css": "tailwindcss -i ./src/styles.css -o ./dist/styles.css --watch",
-    "build:css": "tailwindcss -i ./src/styles.css -o ./dist/styles.css --minify",
+    "build:css": "tailwindcss -i ./src/styles.css -o \"${OUT:-dist}/styles.css\" --minify",
     "build": "npm run build:css && npm run copy:html && npm run copy:assets",
-    "copy:html": "rsync -a --include='*/' --include='*.html' --exclude='*' src/ dist/",
-    "copy:assets": "cp -r assets dist/",
+    "copy:html": "rsync -a --include='.well-known/***' --include='*/' --include='*.html' --include='*.txt' --include='*.xml' --exclude='*' src/ \"${OUT:-dist}/\" && touch \"${OUT:-dist}/.nojekyll\"",
+    "copy:assets": "cp -r assets \"${OUT:-dist}/\"",
     "serve": "python3 -m http.server 8080 --directory dist",
-    "clean": "rm -rf dist && mkdir -p dist"
+    "clean": "rm -rf dist && mkdir -p dist",
+    "test": "node --test tests/"
   },
   "devDependencies": {
     "tailwindcss": "^3.4.1",

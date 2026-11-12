@@ -158,6 +158,9 @@ spacing. Nowhere else.
   precedes the footer on every page. Contact is via LinkedIn only —
   Tom Counsell, `linkedin.com/in/tomcounsell`. No email addresses
   are published anywhere on the site.
+- Machine-readable files (llms.txt, homepage JSON-LD, sitemap,
+  `.well-known/ard.json`) quote the site and add no claim of their
+  own. Pacific Telecom stays out of llms.txt and the sitemap.
 
 ## Do's and don'ts
 

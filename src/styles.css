@@ -273,6 +273,14 @@ section.alt {
     margin-bottom: 1rem;
 }
 
+/* Homepage card titles are h2 for heading order; they keep the h3 metrics. */
+.card h2 {
+    font-size: 1.2rem;
+    letter-spacing: normal;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+}
+
 .card p {
     color: var(--text-gray);
     line-height: 1.7;
@@ -1032,8 +1040,10 @@ footer a:hover {
     filter: grayscale(100%) brightness(0.78) contrast(0.7);
 }
 
-.team-member h3 {
+.team-member h2 {
     font-size: 1.5rem;
+    letter-spacing: normal;
+    line-height: 1.4;
     margin-bottom: 1rem;
 }
 

@@ -27,6 +27,7 @@
             content="Yudame is a product engineering studio, US-incorporated and headquartered in Thailand. We join client companies as their engineering leadership and build products they own from day one."
         />
         <meta name="twitter:image" content="https://yuda.me/assets/logos/og-image.png" />
+        <link rel="canonical" href="https://yuda.me/" />
         <link rel="icon" type="image/png" href="/assets/logos/favicon.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,8 +36,86 @@
             rel="stylesheet"
         />
         <link rel="stylesheet" href="/styles.css" />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "Organization",
+                        "@id": "https://yuda.me/#organization",
+                        "name": "Yudame",
+                        "url": "https://yuda.me/",
+                        "logo": "https://yuda.me/assets/logos/logo-square-trans.png",
+                        "description": "Yudame is a product engineering studio, US-incorporated and headquartered in Thailand. We join client companies as their engineering leadership and build products they own from day one.",
+                        "address": {
+                            "@type": "PostalAddress",
+                            "addressCountry": "TH"
+                        },
+                        "contactPoint": {
+                            "@type": "ContactPoint",
+                            "contactType": "New engagements",
+                            "url": "https://linkedin.com/in/tomcounsell"
+                        },
+                        "founder": {
+                            "@id": "https://yuda.me/#tom"
+                        },
+                        "employee": [
+                            {
+                                "@id": "https://yuda.me/#tom"
+                            },
+                            {
+                                "@id": "https://yuda.me/#valor"
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "Person",
+                        "@id": "https://yuda.me/#tom",
+                        "name": "Tom Counsell",
+                        "jobTitle": "Product architect and systems designer",
+                        "image": "https://yuda.me/assets/profiles/tomcounsell.jpg",
+                        "url": "https://tomcounsell.com",
+                        "worksFor": {
+                            "@id": "https://yuda.me/#organization"
+                        },
+                        "sameAs": [
+                            "https://tomcounsell.com",
+                            "https://linkedin.com/in/tomcounsell",
+                            "https://github.com/tomcounsell"
+                        ]
+                    },
+                    {
+                        "@type": "Person",
+                        "@id": "https://yuda.me/#valor",
+                        "name": "Valor Engels",
+                        "jobTitle": "Full Stack Web/Mobile/AI Engineer",
+                        "description": "an AI software engineer Tom built and operates",
+                        "image": "https://yuda.me/assets/profiles/valorengels.jpg",
+                        "url": "https://valorengels.com",
+                        "worksFor": {
+                            "@id": "https://yuda.me/#organization"
+                        },
+                        "sameAs": [
+                            "https://valorengels.com",
+                            "https://linkedin.com/in/valor-engels",
+                            "https://github.com/valorengels"
+                        ]
+                    },
+                    {
+                        "@type": "WebSite",
+                        "@id": "https://yuda.me/#website",
+                        "name": "Yudame",
+                        "url": "https://yuda.me/",
+                        "publisher": {
+                            "@id": "https://yuda.me/#organization"
+                        }
+                    }
+                ]
+            }
+        </script>
     </head>
     <body>
+        <main>
         <!-- Hero Section -->
         <section class="hero-home">
             <!-- Geometric Pattern Background -->
@@ -218,7 +297,7 @@
             <div class="container">
                 <div class="card-grid cols-3">
                     <div class="card">
-                        <h3>Engineering leadership</h3>
+                        <h2>Engineering leadership</h2>
                         <p>
                             Tom serves as your CTO or Head of Engineering, hands-on
                             through delivery. Most recently at Mastery,
@@ -227,7 +306,7 @@
                         </p>
                     </div>
                     <div class="card">
-                        <h3>Product and AI systems</h3>
+                        <h2>Product and AI systems</h2>
                         <p>
                             Zero-to-one builds, production architecture, and
                             AI systems that hold up in the real world. The
@@ -236,7 +315,7 @@
                         </p>
                     </div>
                     <div class="card">
-                        <h3>Your company, your team</h3>
+                        <h2>Your company, your team</h2>
                         <p>
                             The company owns everything from the first commit:
                             source, runbooks, and a team hired and trained to
@@ -270,7 +349,7 @@
                                 />
                             </div>
                         </div>
-                        <h3>Tom Counsell</h3>
+                        <h2>Tom Counsell</h2>
                         <div class="team-member-info">
                             <p>Product architect and systems designer</p>
                             <a
@@ -323,7 +402,7 @@
                                 />
                             </div>
                         </div>
-                        <h3>Valor Engels</h3>
+                        <h2>Valor Engels</h2>
                         <div class="team-member-info">
                             <p>Full Stack Web/Mobile/AI Engineer</p>
                             <a
@@ -461,6 +540,7 @@
                 </div>
             </div>
         </section>
+        </main>
 
         <!-- Footer -->
         <footer>
